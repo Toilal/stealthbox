@@ -21,6 +21,7 @@ local compose = ddb.Compose({
                         [if stealthbox_deluge_salt != null then 'DELUGE_SALT']: stealthbox_deluge_salt,
                         [if stealthbox_deluge_sha1 != null then 'DELUGE_SHA1']: stealthbox_deluge_sha1
                     },
+                    ports: ['58946:58946', '58946:58946/udp'],
                     volumes: [
                         ddb.path.project + "/deluge/config:/config",
                         ddb.path.project + "/deluge/data:/data"
